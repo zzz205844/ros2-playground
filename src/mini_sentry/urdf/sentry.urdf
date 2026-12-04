@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!--
+  值守车的坐标系与外观：只用于 TF 外参和 RViz 显示，没有碰撞、惯性、可动关节。
+  base_link：后轴中心在地面上的投影，x 向前，y 向左，z 向上。
+  radar：测量中心在车头保险杠，相对 base_link 为 (3.7, 0, 0.5) m。
+-->
+<robot name="mini_sentry">
+
+  <material name="body_blue">
+    <color rgba="0.15 0.35 0.70 1.0"/>
+  </material>
+  <material name="glass">
+    <color rgba="0.60 0.80 0.95 0.6"/>
+  </material>
+  <material name="tire_black">
+    <color rgba="0.08 0.08 0.08 1.0"/>
+  </material>
+  <material name="radar_orange">
+    <color rgba="0.95 0.55 0.10 1.0"/>
+  </material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="1.4 0 0.75" rpy="0 0 0"/>
+      <geometry>
+        <box size="4.6 1.85 1.1"/>
+      </geometry>
+      <material name="body_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="1.1 0 1.6" rpy="0 0 0"/>
+      <geometry>
+        <box size="2.4 1.7 0.6"/>
+      </geometry>
+      <material name="glass"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.8 0.33" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.33" length="0.25"/>
+      </geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.8 0.33" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.33" length="0.25"/>
+      </geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.8 0.8 0.33" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.33" length="0.25"/>
+      </geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.8 -0.8 0.33" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.33" length="0.25"/>
+      </geometry>
+      <material name="tire_black"/>
+    </visual>
+  </link>
+
+  <link name="radar">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.12"/>
+      </geometry>
+      <material name="radar_orange"/>
+    </visual>
+  </link>
+
+  <joint name="radar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="radar"/>
+    <origin xyz="3.7 0 0.5" rpy="0 0 0"/>
+  </joint>
+
+</robot>

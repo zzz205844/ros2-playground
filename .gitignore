@@ -1,0 +1,25 @@
+# colcon
+/build/
+/install/
+/log/
+
+# 录包产物
+/bags/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 编辑器 / 本机
+.vscode/
+.cursor/
+.claude/
+.idea/
+*.swp
+*~
+
+# ROS
+COLCON_IGNORE
+*.bag
+*.mcap

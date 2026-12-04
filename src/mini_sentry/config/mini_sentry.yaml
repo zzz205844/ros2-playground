@@ -1,0 +1,38 @@
+# 迷你值守车全部节点的参数，由 mini_sentry.launch.py 注入。
+# 键写成 /**/节点名：任何命名空间下叫这个名字的节点都能拿到。
+# 浮点参数必须写成 3.0 而不是 3，否则类型对不上，节点启动时直接报错。
+#
+# QoS 写在节点代码里，不在这份 YAML：
+#   /scan、/obstacles/raw、/obstacles/filtered → BEST_EFFORT、KEEP_LAST 1
+#   /cmd_vel → RELIABLE
+#   标记话题 → RELIABLE
+
+/**/sensor:
+  ros__parameters:
+    publish_rate_hz: 10.0
+    frame_id: radar
+
+/**/detector:
+  ros__parameters:
+    frame_id: radar
+
+/**/obstacle_filter:
+  ros__parameters:
+    max_range: 15.0
+
+/**/planner:
+  ros__parameters:
+    max_speed: 3.0
+    stop_gap: 4.0
+    gain: 0.5
+    corridor_half_width: 1.2
+    curvature: 0.1
+
+/**/vehicle:
+  ros__parameters:
+    publish_rate_hz: 20.0
+    cmd_vel_timeout: 0.5
+    odom_frame: odom
+    base_frame: base_link
+    trail_spacing: 0.3
+    trail_max_points: 1000
